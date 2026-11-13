@@ -2,7 +2,7 @@
 no_patterns/tsp/grid_2d.py
 ==========================
 
-(Approximate) Traveling Salesman Problem (TSP) solutions for two dimensional
+(Approximate) Traveling Salesman Problem (TSP) solutions in two dimensional
 grids, for the paper "No patterns in regression residuals".
 """
 
@@ -15,8 +15,9 @@ import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
 import pandas as pd
-from networkx.algorithms.approximation import greedy_tsp, christofides
+from networkx.algorithms.approximation import christofides, greedy_tsp
 from python_tsp.heuristics import solve_tsp_lin_kernighan, solve_tsp_local_search
+# from scipy.spatial.distance import cdist
 
 
 # Grid size - should match NX in ../fitting/polynomials_2d.py
@@ -52,22 +53,7 @@ def apply_args_and_kwargs(fn, args, kwargs):
     return fn(*args, **kwargs)
 
 
-# Graph & plot utilities
-
-def distance_matrix(xy):
-    """Create symmetric distance matrix via numpy.
-
-    Args:
-        xy: array-like where each row contains the coordinates of a 2D point
-
-    Returns:
-        Square numpy array of dimensions len(xy) by len(xy), containing a
-        symmetric matrix of euclidean distances between each pair of points.
-    """
-    return np.sqrt(
-        ((np.atleast_2d(xy)[:, :, None] - np.atleast_2d(xy)[:, :, None].T)**2).sum(axis=1)
-    )
-
+# Graph building
 
 def add_edges_from_distance_matrix(graph, distance_matrix):
     """Add weighted edges to an input graph from the upper triangle of an input
@@ -91,27 +77,6 @@ def add_edges_from_distance_matrix(graph, distance_matrix):
         for j in range(1 + i, _nn):
             graph[i][j]["weight"] = distance_matrix[i, j]
     return graph
-
-
-def plot_path(xy, path, figsize=(6, 5.5), title=None):
-    """Plot a path through xy coordinates.
-
-    Args:
-        xy: array-like where each row contains the coordinates of a 2D point
-        path: index of xy rows defining the path to plot
-
-    Returns: matplotlib.Axes instance for the plot
-    """
-    x, y = zip(*[xy[_i] for _i in path])
-    fig = plt.figure(figsize=figsize)
-    ax = fig.add_subplot()
-    ax.plot(x, y, "ko")
-    ax.plot(x, y)
-    if title:
-        ax.set_title(title)
-    fig.tight_layout()
-    return ax
-
 
 # Multiprocessing approximate TSP solve functions
 
@@ -276,6 +241,7 @@ if __name__ == "__main__":
     G = nx.complete_graph(GRIDNX**2)
     grid_points = [(i, j) for i in range(GRIDNX) for j in range(GRIDNX)]
     dm = distance_matrix(grid_points)
+    # dm = cdist(grid_points, grid_points, metric="euclidean")
 
     # Add edges between all node pairs with weight = distance between points
     print(f"Adding edge distance weights for complete {GRIDNX}x{GRIDNX} graph")
