@@ -1,9 +1,9 @@
 """
-no_patterns/tsp/grid_2d.py
+no_patterns/tsp/scratch.py
 ==========================
 
-(Approximate) Traveling Salesman Problem (TSP) solutions in two dimensional
-grids, for the paper "No patterns in regression residuals".
+Exploring (approximate) Traveling Salesman Problem (TSP) solutions in two
+dimensional grids, for the paper "No patterns in regression residuals".
 """
 
 import multiprocessing
@@ -19,6 +19,7 @@ from networkx.algorithms.approximation import christofides, greedy_tsp
 from python_tsp.heuristics import solve_tsp_lin_kernighan, solve_tsp_local_search
 # from scipy.spatial.distance import cdist
 
+from tsp.utils import distance_matrix, plot_path
 
 # Grid size - should match NX in ../fitting/polynomials_2d.py
 GRIDNX = 28
