@@ -33,7 +33,7 @@ PLOT_TOP_N = 5
 INITIALIZE_WITH_CHRISTOFIDES = True
 # Timeout settings (all in seconds)
 # 2-opt initial optimization
-TIMEOUT_2OPT = 500
+TIMEOUT_2OPT = 30  # 500
 # Lin-Kernighan
 CYCLE_LK = 1  # checks for completion every cycle
 TIMEOUT_LK = 10  # timeout after which to give up on possibly stuck LK
