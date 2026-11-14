@@ -34,10 +34,15 @@ def plot_path(xy, path, figsize=(6, 5.5), title=None):
 
     Returns: matplotlib.Axes instance for the plot
     """
-    x, y = zip(*[xy[_i] for _i in path])
+    xy = np.asarray(xy)
+    xyp = xy[path]
+    x = xyp[:, 0]
+    y = xyp[:, 1]
     fig = plt.figure(figsize=figsize)
     ax = fig.add_subplot()
-    ax.plot(x, y, "ko")
+    ax.plot(x[0], y[0], "kx", markersize=12)
+    ax.plot(x[1:-1], y[1:-1], "ko")
+    ax.plot(x[-1], y[-1], "kx", markersize=12)
     ax.plot(x, y)
     if title:
         ax.set_title(title)
