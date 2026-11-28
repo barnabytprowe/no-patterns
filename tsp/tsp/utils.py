@@ -28,6 +28,36 @@ def distance_matrix(xy):
     )
 
 
+def xy_rot90(xy, k=1):
+    """Rotate an input array of (x, y) coordinates by 90 degrees, an integer
+    number of times, keeping the same centroid.
+
+    Args:
+        xy:
+            numpy ndarray of shape (:, 2) containing coordinates of a square grid
+            of points in two dimensions, built in C-style, row-major order, e.g.
+            xy = np.asarray([(i, j) for i in range(N) for j in range(N)])
+
+    Returns:
+        shape (:, 2) ndarry consiting of xy rotated around the grid centroid by
+        90 degrees in the anticlockwise direction, k times
+    """
+    if k % 4 == 0:
+        return xy
+
+    else:
+        x = np.atleast_2d(xy[:, 0]).T
+        y = np.atleast_2d(xy[:, 1]).T
+        if k % 4 == 1:
+            return np.concatenate([y[::-1], x], axis=1)
+
+        elif k % 4 == 2:
+            return np.concatenate([x[::-1], y[::-1]], axis=1)
+
+        elif k % 4 == 3:
+            return np.concatenate([y, x[::-1]], axis=1)
+
+
 def plot_path(xy, path, figsize=(6, 5.5), title=None):
     """Plot a path through xy coordinates.
 
