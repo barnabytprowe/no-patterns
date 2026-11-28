@@ -62,7 +62,9 @@ def plot_path(xy, path, figsize=(6, 5.5), title=None):
     """Plot a path through xy coordinates.
 
     Args:
-        xy: array-like where each row contains the coordinates of a 2D point
+        xy:
+           array-like where each row contains the coordinates of a 2D point,
+           e.g. a numpy ndarray of shape (:, 2)
         path: index of xy rows defining the path to plot
 
     Returns: matplotlib.Axes instance for the plot
@@ -73,10 +75,11 @@ def plot_path(xy, path, figsize=(6, 5.5), title=None):
     y = xyp[:, 1]
     fig = plt.figure(figsize=figsize)
     ax = fig.add_subplot()
+    # Mark endpoints with an x, intermediate points with an o
     ax.plot(x[0], y[0], "kx", markersize=12)
     ax.plot(x[1:-1], y[1:-1], "ko")
     ax.plot(x[-1], y[-1], "kx", markersize=12)
-    ax.plot(x, y)
+    ax.plot(x, y)  # joining lines
     if title:
         ax.set_title(title)
     fig.tight_layout()
