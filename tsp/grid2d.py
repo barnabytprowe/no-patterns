@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from tsp.utils import distance_matrix, plot_path
+from tsp.utils import distance_matrix, plot_path, xy_rot90
 
 
 # Grid size - should match NX in ../fitting/polynomials_2d.py
@@ -28,11 +28,11 @@ if __name__ == "__main__":
         dmint, duration_seconds=1, max_threads=1, candidates='auto', stop_when_converged=True
     )
     # Plot four rotations
-    ax = plot_path(xy, tour, title="fast-tsp")
+    ax = plot_path(xy, tour, title="Example TSP solution")
     plt.show()
-    ax = plot_path(xy[:, ::-1][::-1], tour, title="fast-tsp")
+    ax = plot_path(xy_rot90(xy, 1), tour, title=r"Example TSP solution (rotated $90^{\circ}$)")
     plt.show()
-    ax = plot_path(xy[::-1, :], tour, title="fast-tsp")
+    ax = plot_path(xy_rot90(xy, 2), tour, title=r"Example TSP solution (rotated $180^{\circ}$)")
     plt.show()
-    ax = plot_path(xy[::-1, ::-1][::-1], tour, title="fast-tsp")
+    ax = plot_path(xy_rot90(xy, 3), tour, title=r"Example TSP solution (rotated $270^{\circ}$)")
     plt.show()
