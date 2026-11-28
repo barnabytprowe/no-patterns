@@ -11,10 +11,13 @@ import numpy as np
 
 
 def distance_matrix(xy):
-    """Create symmetric distance matrix via numpy.
+    """Create symmetric distance matrix via numpy, from an input array of (x, y)
+    coordinates.
 
     Args:
-        xy: array-like where each row contains the coordinates of a 2D point
+        xy:
+            array-like where each row contains the coordinates of a 2D point,
+            e.g. a numpy ndarray of shape (:, 2)
 
     Returns:
         Square numpy array of dimensions len(xy) by len(xy), containing a
