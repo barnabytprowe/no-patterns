@@ -1,6 +1,6 @@
 """
-no_patterns/fitting/polynomials_2d.py
-=====================================
+no_patterns/fitting/twodim/constants.py
+=======================================
 
 Constant variables defining examples of regression of in two dimensions,
 described in the paper "No patterns in regression residuals," illustrating
