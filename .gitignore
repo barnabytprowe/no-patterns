@@ -1,5 +1,5 @@
 plots/*
-data/*.pkl
+data/*
 *.tmp.driveupload/
 *Shortcut.lnk
 __pycache__/*
