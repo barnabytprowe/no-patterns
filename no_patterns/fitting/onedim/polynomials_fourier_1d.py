@@ -21,7 +21,7 @@ import pandas as pd
 from matplotlib.ticker import MultipleLocator
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 
-from polynomials_2d import PLTDIR, build_output_folder_structure
+from no_patterns.fitting.twodim.polynomials_2d import PLTDIR, build_output_folder_structure
 
 
 # Parameters
