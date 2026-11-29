@@ -1,5 +1,5 @@
 """
-no_patterns/tsp/grid2d.py
+no_patterns/tsp_grid2d.py
 =========================
 
 Exploring (approximate) Traveling Salesman Problem (TSP) solutions in two
@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from tsp.utils import distance_matrix, plot_path, xy_rot90
+from no_patterns.tsp.utils import distance_matrix, plot_path, xy_rot90
 
 
 # Grid size - should match NX in ../fitting/polynomials_2d.py
