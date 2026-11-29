@@ -18,41 +18,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from no_patterns.fitting.twodim.constants import (
+    NX, X0X1_MIN, X0X1_MAX, NOISE_SIGMA, FIT_DEGREES, FIGSIZE, CLIM, CMAP, TITLE_SIZE
+)
 
-# Parameters
-# ==========
-
-# Datapoints per side of coordinate grid
-NX = 28
-# Extent of coordinate grid
-X0X1_MIN = -.85
-X0X1_MAX = +.85
-
-# Sigma of iid pixel noise
-NOISE_SIGMA = 1.
-
-# Settings for the ideal model, underspecified, overspecified and highly overspecified
-# series model degrees to use as model sets for the ideal model and fitting
-FIT_DEGREES = {}
-
-FIT_DEGREES["lo"] = 3  # underspecified model sets
-
-# Real signal (ideal model) degree in the simulations (2D polynomial series), will also
-# be used as a model set for regression for each curve family
-FIT_DEGREES["true"] = 6
-
-FIT_DEGREES["hi"] = 24  # overspecified model sets
-FIT_DEGREES["vhi"] = 48  # added to illustrate more extreme behaviour clearly
-
-# Per coefficient "signal to noise" in random true pattern, i.e. ratio of standard deviation
-# of true curve coefficient values to NOISE_SIGMA
-COEFF_SIGNAL_TO_NOISE = 1.
-
-# Plotting settings
-FIGSIZE = (6, 5)  # this makes the pcolor plots approximately square
-CLIM = [-2.5, 2.5]  # a reasonable balance to show features across the lo->vhi residual plots
-CMAP = "Greys_r"
-TITLE_SIZE = "x-large"
 
 # Output folder structure
 PLTDIR = os.path.join(".", "plots")
@@ -102,9 +71,11 @@ def _qs(k):
 
 
 def square_grid(xmin, xmax, nx=NX, endpoint=True, flatten_order="C"):
-    """Returns numpy arrays x0, x1 containing the coordinates of a square grid,
-    symmetric with respect to the line x0=x1, defined by input xmin and xmax
-    coordinate values.
+    """Returns numpy arrays x0, x1 containing the coordinates of a square,
+    evenly spaced grid of NX points per side.
+
+    The grid points are symmetric with respect to the line x0=x1, and fully span
+    the input range with each element of xo and x1 in [xmin, xmax].
     """
     xvals = np.linspace(xmin, xmax, num=nx, endpoint=True)
     x0, x1 = np.meshgrid(xvals, xvals)
