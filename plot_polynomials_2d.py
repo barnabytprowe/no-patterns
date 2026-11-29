@@ -71,11 +71,11 @@ def _qs(k):
 
 
 def square_grid(xmin, xmax, nx=NX, endpoint=True, flatten_order="C"):
-    """Returns numpy arrays x0, x1 containing the coordinates of a square,
-    evenly spaced grid of NX points per side.
+    """Returns numpy arrays x0, x1 containing the coordinates of a square, evenly
+    spaced grid of NX points per side.
 
     The grid points are symmetric with respect to the line x0=x1, and fully span
-    the input range with each element of xo and x1 in [xmin, xmax].
+    the input range [xmin, xmax] in each dimension.
     """
     xvals = np.linspace(xmin, xmax, num=nx, endpoint=True)
     x0, x1 = np.meshgrid(xvals, xvals)
