@@ -33,9 +33,6 @@ from polynomials_2d import FIT_DEGREES, NOISE_SIGMA, PROJDIR, FIGSIZE, CLIM, CMA
 # fitting_polynomials_2d.py
 TIMESTAMPS = [os.path.basename(_p) for _p in glob.glob(os.path.join(PROJDIR, "*-*-*T*"))]
 
-# Display names for degrees of the polynomial series model sets used in the regressions
-DEGREE_STRS = {"lo": "low", "true": "matching", "hi": "high", "vhi": "very high"}
-
 HIST_RANGE = [-8, 8]
 HIST_NBINS = 80
 HIST_YLIM = [0, 100]
