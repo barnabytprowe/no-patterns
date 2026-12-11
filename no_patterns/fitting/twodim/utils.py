@@ -11,7 +11,18 @@ polynomial surfaces on a regular 2D grid.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from no_patterns.fitting.twodim.constants import FIGSIZE, CLIM, CMAP, TITLE_SIZE
+from no_patterns.fitting.twodim.constants import (
+    FIGSIZE,
+    CLIM,
+    CMAP,
+    TITLE_SIZE,
+    HIST_NBINS,
+    HIST_RANGE,
+    HIST_YLIM,
+    TITLE_SIZE,
+    HIST_LABEL_FONTSIZE,
+    HIST_TICK_FONTSIZE,
+)
 
 
 def plot_image(
@@ -22,10 +33,12 @@ def plot_image(
     clim=CLIM,
     cmap=CMAP,
     title_size=TITLE_SIZE,
-    show=True,
     tick_stride=7,
+    show=True,
 ):
-    """Quick image plot using module level constant settings"""
+    """Convenience function for images of data, residuals etc. from regression on
+    a grid in two dimensions
+    """
 
     fig = plt.figure(figsize=figsize)
     plt.title(title, size=title_size)
@@ -50,4 +63,42 @@ def plot_image(
         plt.savefig(filename)
     if show:
         plt.show()
+    plt.close(fig)
+    return
+
+
+def plot_residual_hist(
+    residuals,
+    title,
+    filename=None,
+    figsize=FIGSIZE,
+    bins=HIST_NBINS,
+    range=HIST_RANGE,
+    ylim=HIST_YLIM,
+    title_size=TITLE_SIZE,
+    label_fontsize=HIST_LABEL_FONTSIZE,
+    tick_fontsize=HIST_TICK_FONTSIZE,
+    show=True,
+):
+    """Convenience function for historgrams of residuals from regression"""
+
+    fig = plt.figure(figsize=figsize)
+    resf = residuals.flatten()
+    msr = (resf**2).mean()
+    plt.hist(resf, bins=bins, range=range, color="Gray")
+    plt.ylim(*ylim)
+    plt.ylabel("Counts", fontsize=label_fontsize)
+    plt.xlabel("Residual value", fontsize=label_fontsize)
+    plt.xticks(fontsize=tick_fontsize)
+    plt.yticks(fontsize=tick_fontsize)
+    plt.grid()
+    plt.title(title, size=title_size)
+    plt.figtext(x=.65, y=.8, s=(r"RSS$/N$ = "+f"{msr:5.3f}"), fontsize="xx-large")
+    plt.tight_layout()
+    if filename is not None:
+        print(f"Saving to {filename}")
+        plt.savefig(filename)
+    if show:
+        plt.show()
+    plt.close(fig)
     return

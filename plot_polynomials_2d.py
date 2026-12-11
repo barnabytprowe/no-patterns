@@ -27,10 +27,7 @@ from no_patterns.fitting.twodim.constants import (
     COEFF_SIGNAL_TO_NOISE,
     FIT_DEGREES,
     DEGREE_STRS,
-    FIGSIZE,
-    CLIM,
-    CMAP,
-    TITLE_SIZE,
+    HIST_YLIM,
 )
 
 
@@ -62,6 +59,9 @@ if __name__ == "__main__":
         for _degree_label, _deg in FIT_DEGREES.items()
     }
 
+    # Set numpy rng used in residual shuffling
+    rng = np.random.default_rng()
+
     # Build the true / ideal 2D contour, plot and save
     ctrue = COEFF_SIGNAL_TO_NOISE * NOISE_SIGMA * np.random.randn(design_matrices["true"].shape[-1])
     ztrue = (np.matmul(design_matrices["true"], ctrue)).reshape((NX, NX), order="C")
@@ -78,6 +78,9 @@ if __name__ == "__main__":
     )
     output["zdata"] = zdata
 
+    # Calculate mean square error, reported below
+    mse = ((output["zdata"] - output["ztrue"]).flatten()**2).mean()
+
     # Perform too low, matching, too high, and very much too high degree regressions on data
     zflat = zdata.flatten(order="C")
     for _degree, _design_matrix in design_matrices.items():
@@ -85,7 +88,7 @@ if __name__ == "__main__":
         _pred = _design_matrix.dot(_coeffs).reshape((NX, NX), order="C")
         output[f"pred_{_degree}"] = _pred  # store prediction in output pickle
 
-        # plot prediction and residuals
+        # plot prediction, residuals and shuffled residuals
         print(
             f"{DEGREE_STRS[_degree].capitalize()} degree polynomial: "
             f"n_coeffs = {design_matrices[_degree].shape[1]}"
@@ -101,9 +104,27 @@ if __name__ == "__main__":
             _res,
             f"{DEGREE_STRS[_degree].capitalize()} degree polynomial residuals",
             filename=pltdir / f"{_degree}_residuals_{tstmp}.png",
-            clim=CLIM,
         )
         output[f"r{_degree}"] = _res
+        # re-order residuals using rng.shuffle and plot
+        _res_flat = _res.flatten(order="C")
+        rng.shuffle(_res_flat)
+        _res_shuffled = _res_flat.reshape(_res.shape, order="C")
+        no_patterns.fitting.twodim.plot_image(
+            _res_shuffled,
+            title=f"Shuffled {DEGREE_STRS[_degree]} degree polynomial residuals",
+            filename=pltdir / f"{_degree}_shuffled_{tstmp}.png",
+        )
+
+        # plot residual histogram
+        no_patterns.fitting.twodim.plot_residual_hist(
+            _res,
+            title=f"Histogram: {DEGREE_STRS[_degree]} degree polynomial residuals",
+            filename=pltdir / f"hist_{_degree}_{tstmp}.png",
+            ylim=HIST_YLIM if _degree != "vhi" else (None, None)
+        )
+        _msr = (_res_flat**2).mean()
+        print(f"{_degree} mean square residual, error = {_msr}, {mse}")
 
     # Save output for further analysis
     outfile = outdir / f"output_{tstmp}.pickle"
