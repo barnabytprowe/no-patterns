@@ -7,4 +7,5 @@ regression in two dimensions described in the paper "No patterns in regression
 residuals"
 """
 
-from no_patterns.fitting.twodim.utils import square_grid, chebyshev_design_matrix, plot_image
+from no_patterns.fitting.twodim.core import chebyshev_design_matrix, square_grid
+from no_patterns.fitting.twodim.utils import plot_image
