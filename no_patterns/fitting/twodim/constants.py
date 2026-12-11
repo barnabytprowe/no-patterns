@@ -34,8 +34,15 @@ NOISE_SIGMA = 1.
 COEFF_SIGNAL_TO_NOISE = 1.
 
 
-# Plotting settings
+# Regression model/data/residual image plotting settings
 FIGSIZE = (6, 5)  # this makes the pcolor plots approximately square
 CLIM = [-2.5, 2.5]  # a reasonable balance to show features across the lo->vhi residual plots
 CMAP = "Greys_r"
 TITLE_SIZE = "x-large"
+
+# Residual histogram plot settings
+HIST_RANGE = [-8, 8]
+HIST_NBINS = 80
+HIST_YLIM = [0, 100]
+HIST_LABEL_FONTSIZE = "x-large"
+HIST_TICK_FONTSIZE = "x-large"

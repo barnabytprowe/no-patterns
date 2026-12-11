@@ -33,12 +33,6 @@ from polynomials_2d import FIT_DEGREES, NOISE_SIGMA, PROJDIR, FIGSIZE, CLIM, CMA
 # fitting_polynomials_2d.py
 TIMESTAMPS = [os.path.basename(_p) for _p in glob.glob(os.path.join(PROJDIR, "*-*-*T*"))]
 
-HIST_RANGE = [-8, 8]
-HIST_NBINS = 80
-HIST_YLIM = [0, 100]
-
-HIST_LABEL_FONTSIZE = "x-large"
-HIST_TICK_FONTSIZE = "x-large"
 
 # Number of runs of further data generation with which to estimate the RMS error of prediction
 NRUNS = 100000
