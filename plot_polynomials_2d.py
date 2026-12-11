@@ -56,7 +56,7 @@ if __name__ == "__main__":
     x0, x1 = no_patterns.fitting.twodim.square_grid(
         xmin=X0X1_MIN, xmax=X0X1_MAX, nx=NX, endpoint=True, flatten_order="C"
     )
-
+    # Build design matrices
     design_matrices = {
         _degree_label: no_patterns.fitting.twodim.chebyshev_design_matrix(x0, x1, degree=_deg)
         for _degree_label, _deg in FIT_DEGREES.items()
@@ -65,7 +65,6 @@ if __name__ == "__main__":
     # Build the true / ideal 2D contour, plot and save
     ctrue = COEFF_SIGNAL_TO_NOISE * NOISE_SIGMA * np.random.randn(design_matrices["true"].shape[-1])
     ztrue = (np.matmul(design_matrices["true"], ctrue)).reshape((NX, NX), order="C")
-
     no_patterns.fitting.twodim.plot_image(
         ztrue, "Ideal model", filename=pltdir / f"ideal_{tstmp}.png", clim=None, show=True
     )
@@ -74,7 +73,6 @@ if __name__ == "__main__":
 
     # Add the random noise to generate the dataset, plot and save
     zdata = ztrue + NOISE_SIGMA * np.random.randn(*ztrue.shape)
-
     no_patterns.fitting.twodim.plot_image(
         zdata, "Data", filename=pltdir / f"data_{tstmp}.png", clim=None, show=True
     )
