@@ -26,6 +26,7 @@ from no_patterns.fitting.twodim.constants import (
     NOISE_SIGMA,
     COEFF_SIGNAL_TO_NOISE,
     FIT_DEGREES,
+    DEGREE_STRS,
     FIGSIZE,
     CLIM,
     CMAP,
@@ -81,44 +82,30 @@ if __name__ == "__main__":
 
     # Perform too low, matching, too high, and very much too high degree regressions on data
     zflat = zdata.flatten(order="C")
-    predictions = {}
-    for _degree_label, _design_matrix in design_matrices.items():
+    for _degree, _design_matrix in design_matrices.items():
         _coeffs = np.linalg.lstsq(_design_matrix, zflat, rcond=None)[0].T
-        predictions[_degree_label] = _design_matrix.dot(_coeffs).reshape((NX, NX), order="C")
-        output[f"pred_{_degree_label}"] = predictions[_degree_label]  # store in output pickle
+        _pred = _design_matrix.dot(_coeffs).reshape((NX, NX), order="C")
+        output[f"pred_{_degree}"] = _pred  # store prediction in output pickle
 
-    # Calculate and plot residuals
-    rlo = zdata - predictions["lo"]
-    print(f"Low degree polynomial n_coeffs = {design_matrices['lo'].shape[1]}")
-    no_patterns.fitting.twodim.plot_image(
-        rlo, "Low degree polynomial residuals", filename=pltdir / f"lo_{tstmp}.png", clim=CLIM
-    )
-    rtrue = zdata - predictions["true"]
-    print(f"Matching degree polynomial n_coeffs = {design_matrices['true'].shape[1]}")
-    no_patterns.fitting.twodim.plot_image(
-        rtrue,
-        "Matching degree polynomial residuals",
-        filename=pltdir / f"matching_{tstmp}.png",
-        clim=CLIM,
-    )
-    rhi = zdata - predictions["hi"]
-    print(f"High degree polynomial n_coeffs = {design_matrices['hi'].shape[1]}")
-    no_patterns.fitting.twodim.plot_image(
-        rhi, "High degree polynomial residuals", filename=pltdir / f"hi_{tstmp}.png", clim=CLIM
-    )
-    rvhi = zdata - predictions["vhi"]
-    # Note n_coeffs > NX * NX for this last case
-    print(f"Very high degree polynomial n_coeffs = {design_matrices['vhi'].shape[1]}")
-    no_patterns.fitting.twodim.plot_image(
-        rvhi,
-        "Very high degree polynomial residuals",
-        filename=pltdir / f"vhi_{tstmp}.png",
-        clim=CLIM,
-    )
-    output["rlo"] = rlo
-    output["rtrue"] = rtrue
-    output["rhi"] = rhi
-    output["rvhi"] = rvhi
+        # plot prediction and residuals
+        print(
+            f"{DEGREE_STRS[_degree].capitalize()} degree polynomial: "
+            f"n_coeffs = {design_matrices[_degree].shape[1]}"
+        )
+        no_patterns.fitting.twodim.plot_image(
+            _pred,
+            title=f"{DEGREE_STRS[_degree].capitalize()} degree polynomial prediction",
+            filename=pltdir / f"{_degree}_prediction_{tstmp}.png",
+            clim=None,
+        )
+        _res = zdata - _pred
+        no_patterns.fitting.twodim.plot_image(
+            _res,
+            f"{DEGREE_STRS[_degree].capitalize()} degree polynomial residuals",
+            filename=pltdir / f"{_degree}_residuals_{tstmp}.png",
+            clim=CLIM,
+        )
+        output[f"r{_degree}"] = _res
 
     # Save output for further analysis
     outfile = outdir / f"output_{tstmp}.pickle"
